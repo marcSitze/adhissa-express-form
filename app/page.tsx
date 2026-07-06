@@ -73,7 +73,7 @@ const formSchema = z.object({
     .refine((val) => val !== "Payment Options", "Field is required"),
   paymentProof: z.custom<File>(
     (val) => val instanceof File,
-    "Field is required"
+    "Field is required",
   ),
 });
 
@@ -191,10 +191,17 @@ export default function Home() {
       return errors.fatherName?.message || errors.motherName?.message;
     }
     if (groupName === "guardianContact") {
-      return errors.guardianCountryCode?.message || errors.guardianPhoneNumber?.message;
+      return (
+        errors.guardianCountryCode?.message ||
+        errors.guardianPhoneNumber?.message
+      );
     }
     if (groupName === "address") {
-      return errors.addressLine1?.message || errors.city?.message || errors.country?.message;
+      return (
+        errors.addressLine1?.message ||
+        errors.city?.message ||
+        errors.country?.message
+      );
     }
     return errors[groupName as keyof typeof errors]?.message;
   };
@@ -263,7 +270,9 @@ export default function Home() {
       setIsSuccess(true);
     } catch (err: any) {
       console.error("Submission error:", err);
-      setSubmitError(err.message || "An unexpected error occurred. Please try again.");
+      setSubmitError(
+        err.message || "An unexpected error occurred. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -276,9 +285,15 @@ export default function Home() {
       let scrollId = firstErrorField;
       if (firstErrorField === "firstName" || firstErrorField === "lastName") {
         scrollId = "name";
-      } else if (firstErrorField === "countryCode" || firstErrorField === "phoneNumber") {
+      } else if (
+        firstErrorField === "countryCode" ||
+        firstErrorField === "phoneNumber"
+      ) {
         scrollId = "contact";
-      } else if (firstErrorField === "fatherName" || firstErrorField === "motherName") {
+      } else if (
+        firstErrorField === "fatherName" ||
+        firstErrorField === "motherName"
+      ) {
         scrollId = "guardianName";
       } else if (
         firstErrorField === "guardianCountryCode" ||
@@ -359,8 +374,10 @@ export default function Home() {
               </span>
               . Your application for the India Scholarship Evaluation has been
               successfully received. We will contact you at{" "}
-              <span className="font-semibold text-white">{submittedData?.email}</span> or via
-              WhatsApp.
+              <span className="font-semibold text-white">
+                {submittedData?.email}
+              </span>{" "}
+              or via WhatsApp.
             </p>
             <button
               onClick={resetForm}
@@ -402,7 +419,9 @@ export default function Home() {
                   } text-white placeholder-green-100/30 focus:outline-none focus:ring-2 focus:border-opacity-100 transition-all`}
                 />
               </div>
-              {getGroupError("name") && <ValidationError message={getGroupError("name")} />}
+              {getGroupError("name") && (
+                <ValidationError message={getGroupError("name")} />
+              )}
             </div>
 
             {/* Date of Birth */}
@@ -427,7 +446,9 @@ export default function Home() {
                   } text-white placeholder-green-100/30 focus:outline-none focus:ring-2 focus:border-opacity-100 transition-all`}
                 />
               </div>
-              {getGroupError("dob") && <ValidationError message={getGroupError("dob")} />}
+              {getGroupError("dob") && (
+                <ValidationError message={getGroupError("dob")} />
+              )}
             </div>
 
             {/* Gender */}
@@ -440,7 +461,9 @@ export default function Home() {
                   <label
                     key={option}
                     className={`flex items-center h-12 px-4 rounded-md bg-[#114d33] border ${
-                      getGroupError("gender") ? "border-red-500" : "border-[#186644]/60"
+                      getGroupError("gender")
+                        ? "border-red-500"
+                        : "border-[#186644]/60"
                     } hover:bg-[#155e3e] cursor-pointer transition-colors w-full gap-3`}
                   >
                     <input
@@ -466,7 +489,9 @@ export default function Home() {
                   </label>
                 ))}
               </div>
-              {getGroupError("gender") && <ValidationError message={getGroupError("gender")} />}
+              {getGroupError("gender") && (
+                <ValidationError message={getGroupError("gender")} />
+              )}
             </div>
 
             {/* Email */}
@@ -488,7 +513,9 @@ export default function Home() {
                   } text-white placeholder-green-100/30 focus:outline-none focus:ring-2 focus:border-opacity-100 transition-all`}
                 />
               </div>
-              {getGroupError("email") && <ValidationError message={getGroupError("email")} />}
+              {getGroupError("email") && (
+                <ValidationError message={getGroupError("email")} />
+              )}
             </div>
 
             {/* Contact Details */}
@@ -523,7 +550,9 @@ export default function Home() {
                   />
                 </div>
               </div>
-              {getGroupError("contact") && <ValidationError message={getGroupError("contact")} />}
+              {getGroupError("contact") && (
+                <ValidationError message={getGroupError("contact")} />
+              )}
             </div>
 
             {/* Region */}
@@ -559,7 +588,9 @@ export default function Home() {
                   <ChevronDown className="w-5 h-5" />
                 </span>
               </div>
-              {getGroupError("region") && <ValidationError message={getGroupError("region")} />}
+              {getGroupError("region") && (
+                <ValidationError message={getGroupError("region")} />
+              )}
             </div>
 
             {/* Guardian Details */}
@@ -705,7 +736,9 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-              {getGroupError("address") && <ValidationError message={getGroupError("address")} />}
+              {getGroupError("address") && (
+                <ValidationError message={getGroupError("address")} />
+              )}
             </div>
 
             {/* Citizenship */}
@@ -961,7 +994,9 @@ export default function Home() {
                   } text-white placeholder-green-100/30 focus:outline-none focus:ring-2 focus:border-opacity-100 transition-all resize-none`}
                 />
               </div>
-              {getGroupError("whyIndia") && <ValidationError message={getGroupError("whyIndia")} />}
+              {getGroupError("whyIndia") && (
+                <ValidationError message={getGroupError("whyIndia")} />
+              )}
             </div>
 
             {/* Payment */}
@@ -1071,14 +1106,31 @@ export default function Home() {
                 type="submit"
                 disabled={isSubmitting}
                 className={`w-full h-12 rounded-md bg-[#25d366] text-[#012412] font-bold text-base hover:bg-[#20bd5a] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#25d366]/10 ${
-                  isSubmitting ? "opacity-70 cursor-not-allowed" : "cursor-pointer"
+                  isSubmitting
+                    ? "opacity-70 cursor-not-allowed"
+                    : "cursor-pointer"
                 }`}
               >
                 {isSubmitting ? (
                   <>
-                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-[#012412]" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    <svg
+                      className="animate-spin -ml-1 mr-3 h-5 w-5 text-[#012412]"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      />
                     </svg>
                     Registering...
                   </>
@@ -1090,20 +1142,6 @@ export default function Home() {
           </form>
         )}
       </main>
-
-      {/* Floating forms.app Badge */}
-      <a
-        href="https://forms.app/?utm_source=embed"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-4 left-4 bg-white text-black px-3 py-1.5 rounded-md shadow-lg text-[11px] font-semibold flex items-center gap-1.5 z-40 border border-gray-100 hover:scale-105 transition-transform duration-200"
-      >
-        <span className="flex h-4.5 w-4.5 items-center justify-center rounded-sm bg-indigo-600 text-white font-black text-[9px]">
-          F
-        </span>
-        <span className="text-gray-400 font-normal">Made with</span>
-        <span className="text-gray-900 font-bold -ml-0.5">forms.app</span>
-      </a>
     </div>
   );
 }
