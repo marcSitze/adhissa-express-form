@@ -1,0 +1,38 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Application {
+  id                  String   @id @default(uuid())
+  firstName           String
+  lastName            String
+  dob                 String
+  gender              String
+  email               String
+  countryCode         String
+  phoneNumber         String
+  region              String
+  fatherName          String
+  motherName          String
+  guardianCountryCode String
+  guardianPhoneNumber String
+  addressLine1        String
+  addressLine2        String?
+  city                String
+  country             String
+  citizenship         String
+  currentSchool       String
+  studyStatus         String
+  intendedProgram     String
+  intendedField       String
+  specialization      String
+  whyIndia            String
+  paymentOption       String
+  paymentProofName    String
+  paymentProofData    Bytes
+  createdAt           DateTime @default(now())
+}
