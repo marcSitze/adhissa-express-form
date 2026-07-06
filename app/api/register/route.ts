@@ -31,7 +31,7 @@ const serverFormSchema = z.object({
 export async function POST(request: Request) {
   try {
     const formData = await request.formData();
-    
+
     // Convert formData to object
     const rawData: Record<string, any> = {};
     formData.forEach((value, key) => {
@@ -46,7 +46,10 @@ export async function POST(request: Request) {
     // Validate file
     const file = formData.get("paymentProof");
     if (!file || !(file instanceof File)) {
-      return Response.json({ error: "Payment proof file is required" }, { status: 400 });
+      return Response.json(
+        { error: "Payment proof file is required" },
+        { status: 400 },
+      );
     }
 
     // Convert file to Buffer
@@ -62,17 +65,20 @@ export async function POST(request: Request) {
       },
     });
 
-    return Response.json({ 
-      success: true, 
+    return Response.json({
+      success: true,
       id: application.id,
       firstName: application.firstName,
       lastName: application.lastName,
-      email: application.email
+      email: application.email,
     });
   } catch (error) {
     console.error("Registration error:", error);
     if (error instanceof z.ZodError) {
-      return Response.json({ error: "Validation failed", details: error.errors }, { status: 400 });
+      return Response.json(
+        { error: "Validation failed", details: error?.message },
+        { status: 400 },
+      );
     }
     return Response.json({ error: "Internal Server Error" }, { status: 500 });
   }
